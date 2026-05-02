@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Bar - Ice Cream & Delights</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #4CAF50;
+            --soft-green: #93B461;
+            --dark-green: #728F42;
+            --text-dark: #2D3436;
+            --white: #ffffff;
+            --shadow-soft: 0 10px 25px rgba(0,0,0,0.08);
+            --shadow-strong: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f8f9fa;
+            color: var(--text-dark);
+            line-height: 1.5;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Hero Background */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.95)), 
+                        url('https://images.unsplash.com/photo-1501443762994-82bd5dace89a?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            z-index: -2;
+        }
+
+        /* Floating Ice Creams Container */
+        #floating-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-ice-cream {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.15;
+            user-select: none;
+            animation: float-around linear infinite;
+        }
+
+        @keyframes float-around {
+            0% {
+                transform: translateY(110vh) rotate(0deg) translateX(0);
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg) translateX(50px);
+            }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .top-accent {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            max-width: 480px;
+            height: 6px;
+            background: linear-gradient(90deg, var(--soft-green), var(--primary-green));
+            z-index: 10;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .logo-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+            z-index: 5;
+        }
+
+        .logo-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--white);
+            padding: 5px;
+            box-shadow: var(--shadow-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 4px solid var(--white);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .logo-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .logo-wrapper:hover .logo-circle {
+            transform: scale(1.05) rotate(3deg);
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            margin: 10px 0 5px;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-align: center;
+        }
+
+        .slogan {
+            font-size: 1.1rem;
+            color: var(--dark-green);
+            margin-bottom: 30px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .links-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .link-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-item:active {
+            transform: scale(0.97);
+        }
+
+        .link-item i {
+            font-size: 1.4rem;
+            width: 30px;
+            margin-right: 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .link-item .chevron {
+            margin-left: auto;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .btn-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+        .btn-telegram { background-color: #0088cc; }
+        .btn-menu { background-color: #5d6d7e; }
+        .btn-location { background-color: #e74c3c; }
+        .btn-call { background-color: var(--primary-green); }
+        .btn-rating { background-color: #f39c12; } /* Oltin/Sariq rang baholash uchun */
+
+        .link-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-strong);
+            filter: brightness(1.1);
+        }
+
+        .section-title {
+            align-self: flex-start;
+            margin: 30px 0 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #636e72;
+            padding-left: 5px;
+        }
+
+        .map-wrapper {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 4px solid var(--white);
+            background: #eee;
+            height: 200px;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: #b2bec3;
+            font-weight: 500;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+    <!-- Suzuvchi muzqaymoqlar uchun konteyner -->
+    <div id="floating-container"></div>
+    
+    <div class="top-accent"></div>
+
+    <div class="container">
+        <div class="logo-wrapper animate-in">
+            <div class="logo-circle">
+                <img src="https://taplink.st/a/1/e/1/a/de890c.png?1" alt="Life Bar Logo">
+            </div>
+        </div>
+
+        <h1 class="animate-in delay-1">Life Bar</h1>
+        <div class="slogan animate-in delay-1">Har Yutumda Haqiqiy Zavq! 🍦</div>
+
+        <div class="links-list">
+            <a href="https://instagram.com/life_bar_bukhara" target="_blank" class="link-item btn-instagram animate-in delay-2">
+                <i class="fab fa-instagram"></i>
+                <span>Instagram Sahifamiz</span>
+                <i class="fas fa-chevron-right chevron"></i>
+            </a>
+
+            <a href="https://t.me/life_bar_admin" target="_blank" class="link-item btn-telegram animate-in delay-2">
+                <i class="fab fa-telegram-plane"></i>
+                <span>Telegram Kanalimiz</span>
+                <i class="fas fa-chevron-right chevron"></i>
+            </a>
+
+            <a href="#" class="link-item btn-menu animate-in delay-3">
+                <i class="fas fa-utensils"></i>
+                <span>Raqamli Menyu</span>
+                <i class="fas fa-chevron-right chevron"></i>
+            </a>
+
+            <a href="tel:+998901234567" class="link-item btn-call animate-in delay-3">
+                <i class="fas fa-phone-alt"></i>
+                <span>Biz bilan bog'laning</span>
+                <i class="fas fa-chevron-right chevron"></i>
+            </a>
+
+            <a href="#" class="link-item btn-rating animate-in delay-4">
+                <i class="fas fa-star"></i>
+                <span>Xizmatimizni baholang</span>
+                <i class="fas fa-chevron-right chevron"></i>
+            </a>
+
+            <a href="https://maps.app.goo.gl/YourActualGoogleMapsLink" target="_blank" class="link-item btn-location animate-in delay-4">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Bizning Manzil</span>
+                <i class="fas fa-chevron-right chevron"></i>
+            </a>
+        </div>
+
+        <div class="section-title animate-in delay-4">Bizni topish oson:</div>
+        <div class="map-wrapper animate-in delay-4">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3067.12!2d64.421!3d39.771!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDQ2JzE1LjYiTiA2NMKwMjUnMTUuNiJF!5e0!3m2!1suz!2s!4v1620000000000" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <footer class="animate-in delay-4">
+            <div class="copyright">
+                &copy; 2026 Life Bar Bukhara<br>
+                Premium Ice Cream Experience
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Suzuvchi elementlarni yaratish funksiyasi
+        function createFloatingElements() {
+            const container = document.getElementById('floating-container');
+            const icons = ['🍦', '🍨', '🍧', '🍦', '🍓', '❄️'];
+            const count = 15; 
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-ice-cream';
+                el.innerText = icons[Math.floor(Math.random() * icons.length)];
+                
+                const leftPos = Math.random() * 100;
+                const delay = Math.random() * 20;
+                const duration = 10 + Math.random() * 20;
+                const size = 1.5 + Math.random() * 2;
+
+                el.style.left = leftPos + '%';
+                el.style.animationDelay = delay + 's';
+                el.style.animationDuration = duration + 's';
+                el.style.fontSize = size + 'rem';
+                
+                container.appendChild(el);
+            }
+        }
+
+        window.onload = function() {
+            createFloatingElements();
+            
+            document.querySelectorAll('.link-item').forEach((item, index) => {
+                item.style.opacity = "0";
+                setTimeout(() => {
+                    item.style.opacity = "1";
+                }, 100 * index);
+            });
+        };
+    </script>
+
+</body>
+</html>
